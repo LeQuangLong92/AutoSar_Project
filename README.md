@@ -12,3 +12,4 @@
 - can_demo : full Can stack for transmission and reception simple CAN message 
 - MAKE file : Automatically compiler and linking 
 - python : Python Actifact for CAN, LIN , LDF , DBC parser and Python Practice 
+- CANoe : Configuration in CANoe and CAPL script
