@@ -1,0 +1,86 @@
+﻿  /*@!Encoding:65001*/
+includes
+{
+}
+
+variables
+{
+  msTimer tInjectError;
+  int gInjectActive = 0;       // Cờ bật/tắt bơm lỗi
+  int gErrorCount = 0;         // Đếm số lần bơm lỗi
+  dword gBusOffStartTime = 0;  // Mốc thời gian bắt đầu mất tín hiệu ECU
+  int gIsEcuBusOff = 0;        // Trạng thái giả định ECU đang Bus-Off
+  
+  // Khai báo bản tin trùng ID với bản tin định kỳ của ECU (ví dụ ID 0x100)
+  message 0x100 msgDisturb = {dlc = 8, byte(0) = 0x00, byte(1) = 0x00}; 
+}
+
+/* 1. Nhấn phím 'e' trên bàn phím để BẬT/TẮT chế độ bơm lỗi vào ECU */
+on key 'e'
+{
+  gInjectActive = !gInjectActive;
+  if (gInjectActive)
+  {
+    gErrorCount = 0;
+    write(">>> [START] Bat dau bom loi de ep ECU vao Bus-Off...");
+    setTimerCyclic(tInjectError, 2); // Bơm mỗi 2ms
+  }
+  else
+  {
+    cancelTimer(tInjectError);
+    write(">>> [STOP] Da dung bom loi. Cho ECU phuc hoi (Bus-Off Recovery)...");
+  }
+}
+
+/* 2. Timer thực hiện bơm lỗi (chọn 1 trong 2 cách bên dưới) */
+on timer tInjectError
+{
+  // Cách A: Phát trực tiếp Error Frame lên bus (yêu cầu phần cứng Vector hỗ trợ)
+  output(errorFrame);
+  
+  // Cách B: Nếu phần cứng không hỗ trợ output(errorFrame), hãy comment dòng trên 
+  // và mở comment dòng dưới để gây xung đột dữ liệu trên ID 0x100:
+  // output(msgDisturb);
+  
+  gErrorCount++;
+  if (gErrorCount >= 40) // 40 lần x 8 điểm TEC = 320 (> 256 -> chắc chắn Bus-Off)
+  {
+    gInjectActive = 0;
+    cancelTimer(tInjectError);
+    gBusOffStartTime = timeNow(); // Ghi nhận thời điểm vừa dừng bơm lỗi
+    gIsEcuBusOff = 1;
+    write(">>> Da bom du 40 loi! Dang do thoi gian ECU phuc hoi...");
+  }
+}
+
+/* 3. Bắt sự kiện Error Frame xuất hiện trên bus */
+on errorFrame
+{
+  // Hiển thị thông tin lỗi và bộ đếm TEC/REC hiện tại của card CANoe
+  write("Error Frame detected! CANoe TEC = %d, REC = %d", 
+        this.ErrorCounterTx, this.ErrorCounterRx);
+}
+
+/* 4. Giám sát trạng thái Chip của chính card CANoe */
+on busOff
+{
+  write("CANH BAO: Chinh card CANoe da roi vao Bus-Off! Dang reset controller...");
+  resetCan(); // Lệnh CAPL phục hồi lại card CANoe
+}
+
+/* 5. Bắt bản tin đầu tiên ECU gửi lại sau khi phục hồi thành công */
+on message 0x100 // Thay 0x100 bằng ID bản tin định kỳ của ECU SPC56
+{
+  float recoveryTimeMs;
+  
+  // Chỉ xử lý khi bản tin này thực sự đến từ ECU (hướng Rx đối với CANoe)
+  if (this.dir == rx && gIsEcuBusOff == 1)
+  {
+    recoveryTimeMs = (timeNow() - gBusOffStartTime) / 100.0; // timeNow() đơn vị 10us
+    gIsEcuBusOff = 0;
+    write("======================================================");
+    write(">>> [PASS] ECU da phuc hoi Bus-Off thanh cong!");
+    write(">>> Thoi gian phuc hoi (Recovery Time): %.2f ms", recoveryTimeMs);
+    write("======================================================");
+  }
+}
