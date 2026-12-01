@@ -1,0 +1,89 @@
+﻿/*@!Encoding:65001*/
+includes
+{
+}
+
+variables
+{
+  // Khai bao bien Frame theo dung ten trong file LDF
+  linFrame Slave_Frame_20 msgSlaveResp;
+  msTimer tUpdateSensor;
+  qword gSensorCounter = 0x11223344556677LL; // Gia tri du lieu mau 56-bit
+}
+
+// ===========================================================================
+// 1. KHOI TAO DU LIEU VAO BUFFER NGAY KHI BAM START
+// ===========================================================================
+on start
+{
+  // Gan gia tri cho tung Signal dinh nghia trong Slave_Frame_20
+  msgSlaveResp.Slave_Resp_Error = 0;               // 0 = Khong co loi (1 bit)
+  msgSlaveResp.Slave_Data_Sig   = gSensorCounter;  // Du lieu 56-bit (Byte 1..7)
+
+  // Nap du lieu vao bo dem cua card Vector de san sang tra loi Header 0x20
+  output(msgSlaveResp);
+
+  // Khoi dong timer cap nhat du lieu moi 100ms
+  setTimerCyclic(tUpdateSensor, 100);
+  write("[CANoe_Slave] Da san sang phan hoi Frame Slave_Frame_20 (ID 0x20)!");
+}
+
+// ===========================================================================
+// 2. CAP NHAT DU LIEU DONG THEO CHU KY (MO PHONG CAM BIEN / ALIVE COUNTER)
+// ===========================================================================
+on timer tUpdateSensor
+{
+  gSensorCounter++;
+  msgSlaveResp.Slave_Data_Sig = gSensorCounter;
+
+  // Cap nhat lai bo dem cho lan ECU Master gui Header 0x20 tiep theo
+  output(msgSlaveResp);
+}
+
+// ===========================================================================
+// 3. NHAN DU LIEU TU ECU MASTER GUI XUONG (Master_Frame_10 - ID 0x10)
+// ===========================================================================
+on linFrame Master_Frame_10
+{
+  if (this.dir == rx)
+  {
+    // Doc truc tiep gia tri tin hieu Master_Cmd_Sig (8 bit dau tien)
+    write("[RX <- ECU_Master] Master_Frame_10 | Master_Cmd_Sig = 0x%02X", 
+          this.Master_Cmd_Sig);
+  }
+}
+
+// ===========================================================================
+// 4. XAC NHAN KHI CANOE DA TRA LOI THANH CONG (Slave_Frame_20 - ID 0x20)
+// ===========================================================================
+on linFrame Slave_Frame_20
+{
+  if (this.dir == tx)
+  {
+    write("[TX -> ECU_Master] Da tra loi Slave_Frame_20 | Data = 0x%02X %02X %02X %02X",
+          this.byte(0), this.byte(1), this.byte(2), this.byte(3));
+  }
+}
+
+// ===========================================================================
+// 5. PHIM TAT TUONG TAC KHI TEST
+// ===========================================================================
+on key 'e' // Bam phim 'e' de gia lap bat bit bao loi Slave_Resp_Error = 1
+{
+  msgSlaveResp.Slave_Resp_Error = 1;
+  output(msgSlaveResp);
+  write("[TEST] Da bat bit Slave_Resp_Error = 1!");
+}
+
+on key 'c' // Bam phim 'c' de xoa loi Slave_Resp_Error = 0
+{
+  msgSlaveResp.Slave_Resp_Error = 0;
+  output(msgSlaveResp);
+  write("[TEST] Da xoa bit Slave_Resp_Error = 0!");
+}
+
+on key 'w' // Bam phim 'w' de phat xung danh thuc ECU Master
+{
+  linWakeup();
+  write("[TEST] Da phat xung LIN Wake-up!");
+}

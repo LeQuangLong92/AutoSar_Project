@@ -1,0 +1,56 @@
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: ECU_Master, 5 ms, 0.1 ms;
+  Slaves: CANoe_Slave;
+}
+
+Signals {
+  // Tin hieu do ECU Master gui xuong (Frame 0x10)
+  Master_Cmd_Sig: 8, 0, ECU_Master, CANoe_Slave;
+
+  // Tin hieu do CANoe Slave tra loi len (Frame 0x20)
+  Slave_Resp_Error: 1, 0, CANoe_Slave, ECU_Master;
+  Slave_Data_Sig: 56, 0, CANoe_Slave, ECU_Master;
+}
+
+Frames {
+  // Frame ID 0x10: ECU Master phat ca Header & Data (8 bytes)
+  Master_Frame_10: 0x10, ECU_Master, 8 {
+    Master_Cmd_Sig, 0;
+  }
+
+  // Frame ID 0x20: ECU Master phat Header, CANoe Slave phat Response (8 bytes)
+  Slave_Frame_20: 0x20, CANoe_Slave, 8 {
+    Slave_Resp_Error, 0;
+    Slave_Data_Sig, 8;
+  }
+}
+
+Node_attributes {
+  CANoe_Slave {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x02;
+    initial_NAD = 0x02;
+    product_id = 0x001E, 0x0001, 0;
+    response_error = Slave_Resp_Error;
+    P2_min = 50 ms;
+    ST_min = 0 ms;
+    N_As_timeout = 1000 ms;
+    N_Cr_timeout = 1000 ms;
+    configurable_frames {
+      Master_Frame_10;
+      Slave_Frame_20;
+    }
+  }
+}
+
+Schedule_tables {
+  Main_Schedule {
+    Master_Frame_10 delay 20 ms;
+    Slave_Frame_20 delay 20 ms;
+  }
+}
