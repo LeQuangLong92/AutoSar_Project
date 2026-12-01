@@ -1,0 +1,62 @@
+﻿/*@!Encoding:65001*/
+includes
+{
+}
+
+variables
+{
+  // Khai bao ban tin theo dung ten trong file DBC
+  message Sim_Control_200 msgSimTx;
+  msTimer tCyclic100ms;
+}
+
+// ===========================================================================
+// 1. KHOI TAO VA BAT DAU GUI DINH KY KHI BAM START
+// ===========================================================================
+on start
+{
+  // Gan gia tri cho tung Signal dinh nghia trong Sim_Control_200
+  msgSimTx.Sim_IgnitionCmd = 0x01;   // Vi du: 0x01 = IGN_ON (Bat khoa dien)
+  msgSimTx.Sim_ReqData     = 0x1234; // Du lieu 16-bit mau
+
+  // Khoi dong timer gui dinh ky moi 100ms (Khac voi LIN, CAN chu dong phat bang timer)
+  setTimerCyclic(tCyclic100ms, 100);
+  write("[CANoe_Sim] Da bat dau phat ban tin Sim_Control_200 (0x200) moi 100ms!");
+}
+
+// ===========================================================================
+// 2. PHAT BAN TIN LEN BUS CAN THEO CHU KY
+// ===========================================================================
+on timer tCyclic100ms
+{
+  // Lenh output() tren CAN phat ngay lap tuc khung tin ra day vat ly
+  output(msgSimTx);
+}
+
+// ===========================================================================
+// 3. LANG NGHE VA DOC TIN HIEU TU ECU THAT GUI LEN (ECU_Status_100 - 0x100)
+// ===========================================================================
+on message ECU_Status_100
+{
+  if (this.dir == rx)
+  {
+    // Doc truc tiep gia tri Signal da duoc giai ma tu DBC
+    write("[RX <- ECU_DUT] ID 0x100 | AliveCounter = %d | ErrorStatus = 0x%02X",
+          this.ECU_AliveCounter, this.ECU_ErrorStatus);
+  }
+}
+
+// ===========================================================================
+// 4. PHIM TAT TUONG TAC KHI MO PHONG
+// ===========================================================================
+on key '1' // Bam phim '1' de bat khoa dien (IGN_ON)
+{
+  msgSimTx.Sim_IgnitionCmd = 0x01;
+  write("[SIM] Da chuyen Sim_IgnitionCmd = 0x01 (IGN_ON)");
+}
+
+on key '0' // Bam phim '0' de tat khoa dien (IGN_OFF)
+{
+  msgSimTx.Sim_IgnitionCmd = 0x00;
+  write("[SIM] Da chuyen Sim_IgnitionCmd = 0x00 (IGN_OFF)");
+}
