@@ -13,21 +13,21 @@ OBJCOPY = objcopy
 LDFLAGS = -Wl,--image-base=0x400000
 
 CFLAGS = -std=c99 -Wall -Wextra -Wpedantic -Wconversion -g
-INCLUDES = -Ican_demo
+INCLUDES = -IAUTOSAR_CAN_Stack
 
-SRCS = can_demo/Can.c \
-       can_demo/CanIf.c \
-       can_demo/PduR.c \
-       can_demo/Com.c \
-       can_demo/Rte.c \
-       can_demo/Swc.c \
-       can_demo/main.c
+SRCS = AUTOSAR_CAN_Stack/Can.c \
+       AUTOSAR_CAN_Stack/CanIf.c \
+       AUTOSAR_CAN_Stack/PduR.c \
+       AUTOSAR_CAN_Stack/Com.c \
+       AUTOSAR_CAN_Stack/Rte.c \
+       AUTOSAR_CAN_Stack/Swc.c \
+       AUTOSAR_CAN_Stack/main.c
 
-OUTPUT_DIR = can_demo
-TARGET_ELF = $(OUTPUT_DIR)/can_demo.elf
-TARGET_HEX = $(OUTPUT_DIR)/can_demo.hex
-TARGET_BIN = $(OUTPUT_DIR)/can_demo.bin
-TARGET_EXE = $(OUTPUT_DIR)/can_demo.exe
+OUTPUT_DIR = AUTOSAR_CAN_Stack
+TARGET_ELF = $(OUTPUT_DIR)/AUTOSAR_CAN_Stack.elf
+TARGET_HEX = $(OUTPUT_DIR)/AUTOSAR_CAN_Stack.hex
+TARGET_BIN = $(OUTPUT_DIR)/AUTOSAR_CAN_Stack.bin
+TARGET_EXE = $(OUTPUT_DIR)/AUTOSAR_CAN_Stack.exe
 
 all: $(TARGET_ELF) $(TARGET_HEX) $(TARGET_BIN) $(TARGET_EXE)
 
@@ -49,17 +49,14 @@ $(TARGET_BIN): $(TARGET_ELF)
 # STEP 4: GENERATE WINDOWS EXECUTABLE (Direct binary copy from .elf image)
 $(TARGET_EXE): $(TARGET_ELF)
 	@echo "==== [STEP 4] Generating local Windows executable .exe ===="
-	@copy /Y $(TARGET_ELF) $(TARGET_EXE) >nul 2>&1 || cp $(TARGET_ELF) $(TARGET_EXE) >nul 2>&1 || exit 0
+	@copy /Y "$(subst /,\,$(TARGET_ELF))" "$(subst /,\,$(TARGET_EXE))" >nul
 
 # TARGET TO RUN THE SIMULATION DIRECTLY
 run: all
 	@echo "==== [RUN] Executing the generated firmware simulation ===="
-	@$(TARGET_EXE)
+	@$(subst /,\,$(TARGET_EXE))
 
 # TARGET TO CLEAN UP GENERATED OUTPUTS
 clean:
 	@echo "Cleaning up generated firmware outputs..."
-	del /Q $(TARGET_ELF) 2>nul || exit 0
-	del /Q $(TARGET_HEX) 2>nul || exit 0
-	del /Q $(TARGET_BIN) 2>nul || exit 0
-	del /Q $(TARGET_EXE) 2>nul || exit 0
+	@del /Q "$(subst /,\,$(TARGET_ELF))" "$(subst /,\,$(TARGET_HEX))" "$(subst /,\,$(TARGET_BIN))" "$(subst /,\,$(TARGET_EXE))" 2>nul || exit 0
