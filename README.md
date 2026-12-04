@@ -1,6 +1,6 @@
 # C/C++ AUTOSAR Project and Python 
 
-This AUTOSAR Embedded project consist of : LIN, CAN, ETHERNET Stac;
+This AUTOSAR Embedded project consist of : LIN, CAN, ETHERNET Stack;
 Python LDF , DBC parser; CANoe (configuration for LIN, CAN, Scritp CAPL); Excerise and Practise 
 
 - can_demo : Full Can stack for transmission and reception simple CAN message : 
