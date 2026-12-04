@@ -10,6 +10,7 @@
     + bai03_can_signal.c: package and unpackage signal CAN
     + learn.c : For practical everyday
 - can_demo : full Can stack for transmission and reception simple CAN message 
+- AUTOSAR_Eth_Stack : Full Ethernet Stack for transmission and reception simple EThernet Frame via UDP, IPv4 
 - MAKE file : Automatically compiler and linking 
-- python : Python Actifact for CAN, LIN , LDF , DBC parser and Python Practice 
+- python : Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
 - CANoe : Configuration in CANoe and CAPL script
