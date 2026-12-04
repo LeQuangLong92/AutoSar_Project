@@ -1,16 +1,28 @@
-# C/C++ Project and Python 
+# C/C++ AUTOSAR Project and Python 
 
- C/C++ for  AUTOSAR and Python 
+This AUTOSAR Embedded project consist of : LIN, CAN, ETHERNET Stac;
+Python LDF , DBC parser; CANoe (configuration for LIN, CAN, Scritp CAPL); Excerise and Practise 
+
+- can_demo : Full Can stack for transmission and reception simple CAN message : 
+SWC <-> RTE <-> COM <-> PduR <-> CanIf <-> Can
+
+- AUTOSAR_Eth_Stack : Full Ethernet stack for transmission and reception Ethernet Frame using UDP and Ipv4 : SWC <-> RTE <-> COM <-> PDuR <-> SoAd <-> TcpIp <-> EthIf <-> Eth, EthTrcv
+
+- AUTOSAR_LIN_Stack : Full LIN stack for transmission and reception LIN Frame with a schedule table included Uncoditional Frame and Sporadic Frame.
+SWC <-> RTE <-> COM <-> PduR <-> LinIf <-> Lin
+
+- CANoe : Configuration in CANoe and CAPL script
+
+- python : Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
+
+- MAKE file : Automatically compiler, linking, building to ELF, HEX file 
 
 - src : source code 
 - test : code test case 
-- excercise : practice 
+- excercise : Excercise and practice 
     + bai01_types.c: type stdint
     + bai02_bitwise.c:  bitwise (set/clear/toggle/check)
     + bai03_can_signal.c: package and unpackage signal CAN
     + learn.c : For practical everyday
-- can_demo : full Can stack for transmission and reception simple CAN message 
-- AUTOSAR_Eth_Stack : Full Ethernet Stack for transmission and reception simple EThernet Frame via UDP, IPv4 
-- MAKE file : Automatically compiler and linking 
-- python : Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
-- CANoe : Configuration in CANoe and CAPL script
+
+
