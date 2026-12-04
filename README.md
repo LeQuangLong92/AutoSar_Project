@@ -3,7 +3,7 @@
 This AUTOSAR Embedded project consist of : LIN, CAN, ETHERNET Stack;
 Python LDF , DBC parser; CANoe (configuration for LIN, CAN, Scritp CAPL); Excerise and Practise 
 
-- can_demo : Full Can stack for transmission and reception simple CAN message : 
+- AUTOSAR_CAN_Stack: Full CAN stack for transmission and reception simple CAN message : 
 SWC <-> RTE <-> COM <-> PduR <-> CanIf <-> Can
 
 - AUTOSAR_Eth_Stack : Full Ethernet stack for transmission and reception Ethernet Frame using UDP and Ipv4 : SWC <-> RTE <-> COM <-> PDuR <-> SoAd <-> TcpIp <-> EthIf <-> Eth, EthTrcv
