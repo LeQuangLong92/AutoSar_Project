@@ -1,0 +1,17 @@
+; 1. Tự động đọc địa chỉ TX BD Ring từ thanh ghi ENET_TDSR (0xFFF4C184) 
+&tx_bd_addr=Data.Long(D:0xFFF4C184) 
+
+; 2. Mở cửa sổ xem 8 phần tử TX BD Ring (Góc trên bên trái) 
+WinPOS 0. 0. 60. 15. 
+Data.dump D:&tx_bd_addr /Long /SpotLight 
+
+; 3. Tự động lấy địa chỉ TX Buffer của BD số 0 (nằm tại offset +4 bytes) 
+&tx_buf0_addr=Data.Long(D:(&tx_bd_addr+4)) 
+
+; 4. Mở cửa sổ xem nội dung gói tin thực tế trong TX Buffer số 0 (Góc dưới bên trái) 
+WinPOS 0. 16. 80. 20.
+Data.dump D:&tx_buf0_addr /Byte /SpotLight 
+
+; 5. Mở cửa sổ Peripheral View xem thanh ghi phần cứng FEC/ENET (Nửa màn hình bên phải) 
+; (Tùy chọn: bỏ dấu ';' ở dòng dưới và sửa đường dẫn nếu chưa nạp sẵn file .per cho MCU) 
+; PER.Program ~~/demo/powerpc/flash/mpc56xx.per WinPOS 82. 0. 65. 36. PER.view
