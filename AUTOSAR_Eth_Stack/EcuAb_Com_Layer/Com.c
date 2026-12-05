@@ -10,7 +10,8 @@ static uint8 Com_RxIpduBuffer[8];
 
 Std_ReturnType Com_SendSignal(Com_SignalIdType SignalId, const void *SignalDataPtr) {
     (void)SignalId;
-    uint16 vehicleSpeed = *(const uint16 *)SignalDataPtr;
+    const uint16 *speedPtr = (const uint16 *)SignalDataPtr; /* Ép kiểu con trỏ về uint16 */
+    uint16 vehicleSpeed = *speedPtr;                       /* Đọc giá trị uint16 tại địa chỉ đó */
 
     /* Đóng gói tín hiệu 16-bit vào Com Buffer theo chuẩn Big-Endian */
     Com_TxIpduBuffer[0] = (uint8)(vehicleSpeed >> 8u);

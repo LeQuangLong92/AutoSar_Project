@@ -4,8 +4,8 @@
 #include "Platform_Types.h"
 
 typedef uint8   Std_ReturnType;
-#define E_OK        0u
-#define E_NOT_OK    1u
+#define E_OK        (0u)
+#define E_NOT_OK    (1u)
 
 typedef uint16  PduIdType;
 typedef uint16  PduLengthType;
