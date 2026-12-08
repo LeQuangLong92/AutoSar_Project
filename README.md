@@ -13,6 +13,8 @@ SWC <-> RTE <-> COM <-> PduR <-> LinIf <-> Lin
 
 - CANoe : Configuration in CANoe and CAPL script
 
+- Bidirectional_Tracebility : An documentation folder follow ASPICE (SWE.1 to SWE.6). Have Including Bidirectional Traceability Report 
+
 - python : Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
 
 - MAKE file : Automatically compiler, linking, building to ELF, HEX file 
