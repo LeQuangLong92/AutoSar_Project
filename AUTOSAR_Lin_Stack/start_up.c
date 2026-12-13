@@ -37,7 +37,7 @@ void Startup_C_Init(void)
     while (pDst < __BSS_END)  { *pDst++ = 0U; }
 
     /* 3. Chuyển bảng Vector ngắt phần cứng (INTC) sang bảng ngắt của App */
-    INTC_IACKR_REG = (uint32_t)__APP_INTC_VECTOR_BASE;
+    INTC_IACKR_REG = (uint32_t)__APP_INTC_VECTOR_BASE; /* Vector Table Offset Register (VECBASE) ghi địa chỉ base address của app vào thanh ghi INTC_IACK_REG */
 
     /* 4. Nhảy vào hàm main() */
     (void)main();
