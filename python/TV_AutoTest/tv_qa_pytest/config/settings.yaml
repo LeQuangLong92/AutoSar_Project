@@ -1,0 +1,22 @@
+uart:
+  port: "COM6"
+  baudrate: 115200
+  timeout: 0.5
+
+adb:
+  device_id: ""   # De trong neu chi cam 1 TV; dien IP:5555 hoac Serial neu cam nhieu thiet bi
+  cmd_timeout: 15
+
+log_settings:
+  log_dir: "logs"
+  context_lines: 10
+
+fatal_patterns:
+  - "Kernel panic"
+  - "Internal error:\\s*Oops"
+  - "Call trace:"
+  - "unable to handle kernel"
+  - "segfault"
+  - "oom-killer"
+  - "mcu message \\d+ .* timed out"
+  - "mt7921.*(error|fail|timeout|reset|hang)"
