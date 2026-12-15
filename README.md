@@ -1,4 +1,4 @@
-# C/C++ AUTOSAR Project and Python 
+# C/C++ AUTOSAR Project and Python Autotest Framework for Embedded Linux SmartTV
 
 This AUTOSAR Embedded project consist of : LIN, CAN, ETHERNET Stack;
 Python LDF , DBC parser; CANoe (configuration for LIN, CAN, Scritp CAPL); Excerise and Practise 
@@ -15,7 +15,8 @@ SWC <-> RTE <-> COM <-> PduR <-> LinIf <-> Lin
 
 - Bidirectional_Tracebility : An documentation folder follow ASPICE (SWE.1 to SWE.6). Have Including Bidirectional Traceability Report 
 
-- python : Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
+- python : + Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
+           + Autotest Framewrokd build on Python (serial, pytest)
 
 - MAKE file : Automatically compiler, linking, building to ELF, HEX file 
 
