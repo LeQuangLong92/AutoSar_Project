@@ -16,6 +16,7 @@ SWC <-> RTE <-> COM <-> PduR <-> LinIf <-> Lin
 - Bidirectional_Tracebility : An documentation folder follow ASPICE (SWE.1 to SWE.6). Have Including Bidirectional Traceability Report 
 
 - python : + Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
+
            + Autotest Framewrokd build on Python (serial, pytest)
 
 - MAKE file : Automatically compiler, linking, building to ELF, HEX file 
