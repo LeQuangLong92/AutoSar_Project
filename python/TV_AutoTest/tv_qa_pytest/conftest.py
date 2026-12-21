@@ -27,9 +27,9 @@ def uart(config):
         fatal_patterns=config["fatal_patterns"],
         context_lines=log_cfg["context_lines"],
     )
-    handler.connect()
-    yield handler
-    handler.close()
+    handler.connect() # 1. setup uart for run test using
+    yield handler #2. give uart for test case runing
+    handler.close() #3. teardown after test case running done
 
 
 @pytest.fixture(scope="session")
