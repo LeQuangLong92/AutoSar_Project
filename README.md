@@ -16,8 +16,8 @@ SWC <-> RTE <-> COM <-> PduR <-> LinIf <-> Lin
 - Bidirectional_Tracebility : An documentation folder follow ASPICE (SWE.1 to SWE.6). Have Including Bidirectional Traceability Report 
 
 - python : + Python Artifact for CAN, LIN , LDF , DBC parser and Python Practice 
-
-           + Autotest Framewrokd build on Python (serial, pytest)
+           + Autotest Framework build on Python (serial, pytest)
+- SEGGER_JLINK : Tool SEGGER JLINK via SWD ; nRF52840 Dongle Sniffer and Wireshark 
 
 - MAKE file : Automatically compiler, linking, building to ELF, HEX file 
 
